@@ -52,7 +52,13 @@
   line-height: var(--leading-tight);
 }
 
+.hero__name-lines {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero__headline {
+  display: block;
   margin: var(--space-lg) 0 0;
   max-width: 28rem;
   color: var(--metal);

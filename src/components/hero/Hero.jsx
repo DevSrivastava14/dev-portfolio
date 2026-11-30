@@ -48,24 +48,25 @@ export default function Hero() {
 
       <div className="hero__layout">
         <div className="hero__copy">
-          <motion.h1
-            id="hero-name"
-            className="hero__name"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...transition, delay: reducedMotion ? 0 : 0.06 }}
-          >
-            <span>Dev</span>
-            <span>Srivastava</span>
-          </motion.h1>
-          <motion.p
-            className="hero__headline"
-            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...transition, delay: reducedMotion ? 0 : 0.14 }}
-          >
-            {profile.headline}
-          </motion.p>
+          <h1 id="hero-name" className="hero__name">
+            <motion.span
+              className="hero__name-lines"
+              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...transition, delay: reducedMotion ? 0 : 0.06 }}
+            >
+              <span>Dev</span>
+              <span>Srivastava</span>
+            </motion.span>
+            <motion.span
+              className="hero__headline"
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...transition, delay: reducedMotion ? 0 : 0.14 }}
+            >
+              {profile.headline}
+            </motion.span>
+          </h1>
           <motion.p
             className="hero__intro"
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}

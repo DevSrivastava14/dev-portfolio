@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev-portfolio-three-tan.vercel.app/sitemap.xml
