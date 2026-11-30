@@ -1,0 +1,74 @@
+:root {
+  --bg: #07080c;
+  --bg-elevated: #10131a;
+  --bg-soft: #0b0d12;
+  --surface: rgba(16, 19, 27, 0.72);
+  --surface-strong: #171b24;
+
+  --accent: #3c7dff;
+  --accent-strong: #2457d6;
+  --accent-soft: rgba(60, 125, 255, 0.16);
+  --cyan: #79d7ea;
+  --cyan-soft: rgba(121, 215, 234, 0.16);
+
+  --metal: #d5dbe4;
+  --metal-deep: #8e98a6;
+
+  --text: #f4f6f8;
+  --text-muted: #b7c0cc;
+  --text-dim: #8e98a6;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --font-sans: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.05rem, 1.5vw, 1.3rem);
+  --text-hero: clamp(3.25rem, 8.4vw, 7.15rem);
+
+  --leading-tight: 0.88;
+  --leading-body: 1.65;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4.5rem;
+
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.4);
+
+  --glass-bg: rgba(8, 10, 14, 0.58);
+  --glass-bg-strong: rgba(10, 12, 18, 0.82);
+  --glass-highlight: rgba(255, 255, 255, 0.34);
+  --glass-tint: rgba(130, 176, 255, 0.14);
+  --glass-blur: 18px;
+  --glass-saturate: 1.4;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration: 240ms;
+  --duration-slow: 800ms;
+  --edge-glow: linear-gradient(135deg, rgba(60, 125, 255, 0.78), rgba(121, 215, 234, 0.58) 68%, rgba(213, 219, 228, 0.32));
+  --edge-glow-shadow: 0 0 12px rgba(60, 125, 255, 0.15);
+
+  --page-pad: clamp(1.25rem, 4vw, 4.5rem);
+  --content-max: 1180px;
+  --nav-offset: 5.75rem;
+
+  color-scheme: dark;
+}

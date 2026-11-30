@@ -1,0 +1,27 @@
+.not-found {
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+  min-height: calc(100svh - 4.75rem);
+  padding: var(--nav-offset) var(--page-pad) var(--space-xl);
+}
+
+.not-found__kicker {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.not-found a {
+  width: fit-content;
+  color: var(--metal);
+}

@@ -1,0 +1,198 @@
+.skill-note {
+  margin: 0 0 var(--space-lg);
+  color: var(--text-dim);
+  font-size: var(--text-sm);
+}
+
+.skill-networks {
+  display: grid;
+  gap: 2.75rem;
+}
+
+.skill-net__board {
+  position: relative;
+  min-height: 12rem;
+}
+
+.skill-net__links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skill-net__ring {
+  fill: none;
+  stroke: rgba(142, 180, 255, 0.16);
+  stroke-width: 1;
+}
+
+.skill-net__link {
+  fill: none;
+  stroke: rgba(142, 180, 255, 0.5);
+  stroke-width: 1.35;
+  transition: stroke 160ms ease, opacity 160ms ease;
+}
+
+.skill-net__link.is-active {
+  stroke: var(--cyan);
+  stroke-width: 2;
+}
+
+.skill-net__link.is-quiet {
+  opacity: 0.16;
+}
+
+.skill-net__hub,
+.skill-net__node {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  transform: translate(-50%, -50%);
+}
+
+.skill-net__hub-button,
+.skill-net__node {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  background: rgba(16, 19, 27, 0.9);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 160ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.skill-net__hub-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.7rem 0.95rem;
+  border-radius: 1rem;
+  border-color: rgba(121, 215, 234, 0.55);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(60, 125, 255, 0.18), transparent 58%),
+    rgba(10, 14, 22, 0.92);
+  box-shadow: 0 0 28px rgba(45, 98, 230, 0.16);
+}
+
+.skill-net[data-tone='silver'] .skill-net__hub-button {
+  border-color: rgba(213, 219, 228, 0.62);
+  color: var(--metal);
+}
+
+.skill-net[data-tone='cyan'] .skill-net__hub-button {
+  border-color: rgba(121, 215, 234, 0.72);
+  color: var(--cyan);
+}
+
+.skill-net[data-tone='blue'] .skill-net__hub-button {
+  border-color: rgba(142, 180, 255, 0.78);
+  color: #d5e2ff;
+}
+
+.skill-net__node {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.8rem;
+}
+
+.skill-net__node.is-related,
+.skill-net__hub-button.is-related {
+  border-color: rgba(121, 215, 234, 0.7);
+}
+
+.skill-net__node.is-shown,
+.skill-net__node.is-selected,
+.skill-net__hub-button.is-shown,
+.skill-net__hub-button.is-selected {
+  border-color: var(--cyan);
+  background: rgba(60, 125, 255, 0.16);
+  color: var(--text);
+}
+
+.skill-net__node.is-quiet,
+.skill-net__hub-button.is-quiet {
+  opacity: 0.42;
+}
+
+.skill-net__panel {
+  min-height: 6.5rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(16, 19, 27, 0.72);
+}
+
+.skill-net__panel-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.4rem;
+  color: var(--text);
+  font-weight: var(--font-weight-medium);
+}
+
+.skill-net__panel p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.skill-net__level {
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--metal);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+}
+
+.skill-net__level--core {
+  color: var(--cyan);
+  border-color: rgba(121, 215, 234, 0.4);
+}
+
+.skill-net__clear {
+  margin-top: 0.75rem;
+}
+
+.skill-filters button {
+  min-height: 44px;
+}
+
+@media (min-width: 1100px) {
+  .skill-networks {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 2rem;
+    align-items: start;
+  }
+
+  .skill-networks.is-single {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-net--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-net__link,
+  .skill-net__node,
+  .skill-net__hub-button {
+    transition: none;
+  }
+}
