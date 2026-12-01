@@ -30,7 +30,12 @@ function GroundShadow() {
   )
 }
 
-export default function HeroScene({ active, reducedMotion, pixelCap }) {
+export default function HeroScene({
+  active,
+  reducedMotion,
+  pixelCap,
+  powerPreference = 'high-performance',
+}) {
   const [lost, setLost] = useState(false)
   const dpr = useMemo(() => Math.min(window.devicePixelRatio || 1, pixelCap), [pixelCap])
 
@@ -44,7 +49,7 @@ export default function HeroScene({ active, reducedMotion, pixelCap }) {
       gl={{
         alpha: true,
         antialias: true,
-        powerPreference: 'high-performance',
+        powerPreference,
       }}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0)

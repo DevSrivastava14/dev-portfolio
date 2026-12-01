@@ -35,8 +35,7 @@ export default function Hero() {
   const reducedMotion = usePrefersReducedMotion()
   const webgl = useWebGLAvailable()
   const saveData = saveDataQuery || Boolean(navigator.connection?.saveData)
-  const lightweight = narrow || !webgl || saveData
-  const showScene = !lightweight
+  const showScene = webgl && !saveData
 
   const transition = reducedMotion
     ? { duration: 0 }
@@ -114,6 +113,7 @@ export default function Hero() {
                   active={inView}
                   reducedMotion={reducedMotion}
                   pixelCap={tablet ? 1.15 : 1.5}
+                  powerPreference={narrow ? 'default' : 'high-performance'}
                 />
               </WebGLErrorBoundary>
             </Suspense>
