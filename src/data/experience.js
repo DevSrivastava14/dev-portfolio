@@ -69,6 +69,11 @@ export const credentials = [
     ],
     file: '/credentials/SkillCraft Certificate.pdf',
     kind: 'pdf',
+    preview: {
+      src: '/credentials/skillcraft-certificate-preview.png',
+      width: 2337,
+      height: 1653,
+    },
   },
   {
     id: 'smartbridge',
@@ -82,6 +87,11 @@ export const credentials = [
     note: 'The signature line names SmartBridge & SmartInternz.',
     file: '/credentials/SmartBridge.pdf',
     kind: 'pdf',
+    preview: {
+      src: '/credentials/smartbridge-certificate-preview.png',
+      width: 1700,
+      height: 2200,
+    },
   },
 ]
 

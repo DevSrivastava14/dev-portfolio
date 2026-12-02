@@ -12,6 +12,21 @@ function assetHref(file) {
     .replace(/%2F/g, '/')
 }
 
+function cardPreview(item) {
+  if (item.preview) {
+    return {
+      src: item.preview.src,
+      width: item.preview.width,
+      height: item.preview.height,
+      alt: `${item.title} issued by ${item.issuer}`,
+    }
+  }
+  if (item.kind === 'image') {
+    return { src: item.file, width: item.width, height: item.height, alt: '' }
+  }
+  return null
+}
+
 export default function EducationSection() {
   const dialogRef = useRef(null)
   const [activeId, setActiveId] = useState(null)
@@ -36,14 +51,19 @@ export default function EducationSection() {
         <div>
           <h3 id="credentials-title">Credentials</h3>
           <ul className="credential-cards">
-            {published.map((item) => (
+            {published.map((item) => {
+              const preview = cardPreview(item)
+              return (
               <li className="credential-card edge-glow" key={item.id}>
-                <div className={item.kind === 'pdf' ? 'credential-card__preview credential-card__preview--pdf' : 'credential-card__preview'}>
-                  {item.kind === 'image' ? (
-                    <img src={assetHref(item.file)} alt="" width={item.width} height={item.height} />
-                  ) : (
-                    <span>PDF</span>
-                  )}
+                <div className="credential-card__preview">
+                  {preview ? (
+                    <img
+                      src={assetHref(preview.src)}
+                      alt={preview.alt}
+                      width={preview.width}
+                      height={preview.height}
+                    />
+                  ) : null}
                 </div>
                 <p className="credential-list__issuer">{item.issuer}</p>
                 <h4 className="credential-card__title">{item.title}</h4>
@@ -66,7 +86,8 @@ export default function EducationSection() {
                   View certificate
                 </button>
               </li>
-            ))}
+              )
+            })}
           </ul>
         </div>
       </div>
